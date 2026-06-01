@@ -12,6 +12,9 @@
   "sandbox": {
     "pages": ["sandbox.html"]
   },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts allow-same-origin; script-src 'self' 'unsafe-eval' 'unsafe-inline'"
+  },
   "web_accessible_resources": [{
     "resources": ["sandbox.html", "vendor/*"],
     "matches": ["<all_urls>"]

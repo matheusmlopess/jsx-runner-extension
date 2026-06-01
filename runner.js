@@ -4,6 +4,10 @@ const errorEl = document.getElementById('error');
 const emptyState = document.getElementById('empty-state');
 const sandboxFrame = document.getElementById('sandbox-frame');
 
+let sandboxReady = false;
+
+sandboxFrame.addEventListener('load', () => { sandboxReady = true; });
+
 fileInput.addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -15,9 +19,9 @@ fileInput.addEventListener('change', (e) => {
   reader.onload = (ev) => {
     emptyState.style.display = 'none';
     sandboxFrame.style.display = 'block';
-    // Wait for sandbox to be ready before posting
+
     const send = () => sandboxFrame.contentWindow.postMessage({ type: 'run', code: ev.target.result }, '*');
-    if (sandboxFrame.contentDocument?.readyState === 'complete') {
+    if (sandboxReady) {
       send();
     } else {
       sandboxFrame.addEventListener('load', send, { once: true });
