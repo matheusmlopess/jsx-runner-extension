@@ -1,0 +1,14 @@
+{
+  "name": "jsx-runner-extension",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup": "node setup.js"
+  },
+  "dependencies": {
+    "@babel/standalone": "^7.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

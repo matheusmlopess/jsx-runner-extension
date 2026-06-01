@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "JSX Runner",
+  "version": "1.0.0",
+  "description": "Open and render any .jsx file directly in the browser",
+  "action": {
+    "default_title": "Open JSX Runner"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "sandbox": {
+    "pages": ["sandbox.html"]
+  },
+  "web_accessible_resources": [{
+    "resources": ["sandbox.html", "vendor/*"],
+    "matches": ["<all_urls>"]
+  }]
+}

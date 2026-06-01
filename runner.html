@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JSX Runner</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #0d0d0d;
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
+      color: #c9d1d9;
+    }
+
+    #toolbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px;
+      background: #0a0a18;
+      border-bottom: 1px solid #1a1a2e;
+      flex-shrink: 0;
+    }
+
+    #toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #10b981;
+      color: #000;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    #toolbar label:hover { background: #0ea070; }
+
+    #file-input { display: none; }
+
+    #filename {
+      font-size: 11px;
+      color: #6a6a8a;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #error {
+      font-size: 11px;
+      color: #ef4444;
+      background: #1a0505;
+      border: 1px solid #3a1010;
+      border-radius: 3px;
+      padding: 3px 10px;
+      max-width: 600px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #error:empty { display: none; }
+
+    #hint {
+      font-size: 10px;
+      color: #3a3a5c;
+    }
+
+    #sandbox-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+      background: #fff;
+    }
+
+    #empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #3a3a5c;
+    }
+    #empty-state .icon { font-size: 48px; }
+    #empty-state h2 { font-size: 16px; color: #5a5a7a; font-weight: 500; }
+    #empty-state p { font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <label>
+      ▶ Open .jsx file
+      <input type="file" id="file-input" accept=".jsx,.js" />
+    </label>
+    <span id="filename">No file selected</span>
+    <span id="error"></span>
+    <span id="hint">Requires a default export (export default function App)</span>
+  </div>
+
+  <div id="empty-state">
+    <div class="icon">⚛</div>
+    <h2>JSX Runner</h2>
+    <p>Pick any .jsx file to render it live in the browser</p>
+  </div>
+
+  <iframe id="sandbox-frame" src="sandbox.html" sandbox="allow-scripts" style="display:none"></iframe>
+
+  <script src="runner.js"></script>
+</body>
+</html>
